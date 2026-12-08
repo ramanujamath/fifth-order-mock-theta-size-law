@@ -1,0 +1,824 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\fd}{\mathfrak d}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\Ideals}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+\newcommand{\N}{\mathrm N}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rs}{r_{\mathrm s}}
+\newcommand{\rl}{r_{\mathrm l}}
+
+\title[The size of coefficients of fifth order mock theta functions]{The typical size of the coefficients of\\ two fifth order mock theta functions}
+\author{Sarvananda}
+\address{Sri Badrika Ashram, Village Shalamu, Post Kargaanu (via Oochghat), District Sirmaur, Himachal Pradesh -- 173223, India}
+\email{sarvananda.badrika@proton.me}
+\subjclass[2020]{Primary 11F37, 11N37; Secondary 11R42, 11K65, 33D15}
+\keywords{Mock theta functions, Hecke-type double sums, real quadratic fields, Hecke characters, normal order}
+
+\begin{document}
+
+\begin{abstract}
+Let $f_0$ and $f_1$ be two of Ramanujan's fifth order mock theta functions, and let $a_0(N)$ and $a_1(N)$ be the coefficients of $q^N$ in $(q;q)_\infty f_0(q)$ and $(q;q)_\infty f_1(q)$. By a formula of Andrews, $a_0(N)=0$ unless $40N+1$ is the norm of an ideal of $\Q(\sqrt{10})$, and $a_1(N)=0$ unless $40N+9$ is such a norm. We determine the typical size of the remaining coefficients. For almost all of these $N$ we have
+\[
+|a_i(N)|=(\log N)^{\gamma+o(1)},\qquad \gamma=\tfrac12\log\tfrac4\pi=0.1207\ldots.
+\]
+In particular almost all of the remaining coefficients are nonzero. It follows that the number of $N\le X$ with $a_i(N)\ne0$ is asymptotic to $CX/\sqrt{\log X}$, with an explicit constant $C=1.95\ldots$ which is the same for $i=0$ and $i=1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The result}
+In his last letter to Hardy, Ramanujan introduced the mock theta functions and gave them orders $3$, $5$ and $7$; see \cite{AB} for an account. Two of his fifth order functions are
+\[
+f_0(q)=\sum_{n\ge0}\frac{q^{n^2}}{(-q;q)_n},\qquad f_1(q)=\sum_{n\ge0}\frac{q^{n^2+n}}{(-q;q)_n}\qquad(|q|<1).
+\]
+Here and below $(x;q)_n=\prod_{j=0}^{n-1}(1-xq^j)$ and $(x;q)_\infty=\prod_{j\ge0}(1-xq^j)$. Andrews \cite{Andrews} expressed these functions by double sums:
+\begin{align}
+(q;q)_\infty f_0(q)&=\sum_{n\ge0}\ \sum_{|j|\le n}(-1)^jq^{n(5n+1)/2-j^2}\bigl(1-q^{4n+2}\bigr),\label{eq:A0}\\
+(q;q)_\infty f_1(q)&=\sum_{n\ge0}\ \sum_{|j|\le n}(-1)^jq^{n(5n+3)/2-j^2}\bigl(1-q^{2n+1}\bigr).\label{eq:A1}
+\end{align}
+We write
+\[
+(q;q)_\infty f_i(q)=\sum_{N\ge0}a_i(N)q^N\qquad(i=0,1),
+\]
+and ask how large the integers $a_i(N)$ usually are.
+
+Let $K=\Q(\sqrt{10})$, with ring of integers $\Z[\sqrt{10}]$. Put
+\begin{equation}\label{eq:m}
+m=40N+1\ \text{ if }i=0,\qquad m=40N+9\ \text{ if }i=1 .
+\end{equation}
+Completing the square in \eqref{eq:A0} and \eqref{eq:A1} turns the exponents into values of the norm form $x^2-40y^2$, as we shall see in Lemma \ref{lem:coef}. So $a_i(N)=0$ unless $m$ is the norm of an ideal of $\Z[\sqrt{10}]$. We call $N$ \emph{admissible} (for $i$) if $m$ is such a norm. Admissible integers are rare but not very rare: the number of them up to $X$ is asymptotic to $CX/\sqrt{\log X}$, where
+\begin{equation}\label{eq:C}
+C=\frac5{\sqrt\pi}\Bigl(\frac25\,L(1,\chi_{40})\prod_{\chi_{40}(p)=-1}\bigl(1-p^{-2}\bigr)^{-1}\Bigr)^{1/2}=1.95\ldots .
+\end{equation}
+Here $\chi_{40}$ is the quadratic Dirichlet character modulo $40$ attached to $K$, and $L(1,\chi_{40})=4\log(3+\sqrt{10})/\sqrt{40}$ by the class number formula. Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+Let $\gamma=\frac12\log\frac4\pi=0.1207\ldots$, let $i\in\{0,1\}$ and let $\eps>0$. All but $o(X/\sqrt{\log X})$ of the admissible integers $3\le N\le X$ satisfy
+\[
+(\log N)^{\gamma-\eps}<|a_i(N)|<(\log N)^{\gamma+\eps}.
+\]
+\end{theorem}
+
+In particular, the necessary condition for $a_i(N)\ne0$ is almost always sufficient.
+
+\begin{corollary}\label{cor:count}
+Let $i\in\{0,1\}$. As $X\to\infty$, the number of $N\le X$ with $a_i(N)\ne0$ is asymptotic to $CX/\sqrt{\log X}$. For every fixed integer $v\ne0$, the equation $a_i(N)=v$ has only $o(X/\sqrt{\log X})$ solutions $N\le X$.
+\end{corollary}
+
+\begin{example}\label{ex:first}
+The expansion of $(q;q)_\infty f_0(q)$ begins
+\[
+1-3q^2+q^3+2q^7+2q^8-q^9-2q^{10}+q^{11}-\cdots.
+\]
+ Take $N=2$, so $m=81$. The solutions of $x^2-40y^2=81$ with $x>0$ and $|y|<x/10$ are $(9,0)$ and $(11,\pm1)$. In the notation of Section \ref{sec:ideals} each of them counts with sign $-1$, and this gives the coefficient $-3$.
+\end{example}
+
+\subsection{Comparison with Ramanujan's function \texorpdfstring{$\sigma(q)$}{sigma(q)}}
+The function
+\[
+\sigma(q)=\sum_{n\ge0}\frac{q^{n(n+1)/2}}{(-q;q)_n}
+\]
+from Ramanujan's lost notebook also has a double sum expansion, found by Andrews, Dyson and Hickerson \cite{ADH}. It involves the field $\Q(\sqrt6)$. In that case the cone of summation is a fundamental domain for a group of units. The coefficients are therefore given by a multiplicative function, and almost all of them vanish even when the relevant integer is a norm. Cohen \cite{Cohen} showed that they are the coefficients of a Maass waveform. For $f_0$ and $f_1$ the cone is not a union of fundamental domains. The double sums are then indefinite theta functions in the sense of Zwegers \cite{Zwegers}, whose theory explains the mock modularity of $f_0$ and $f_1$. Theorem \ref{thm:main} shows that the coefficients behave quite differently from those of $\sigma(q)$.
+
+\subsection{Idea of the proof}\label{subsec:idea}
+Write $m=pr$, where $p$ is the largest prime factor of $m$. Usually $p$ is large and does not divide $r$. Elements of $K$ of positive norm have an ``angle'', which is a point on a circle $\T$. We shall see that
+\[
+|a_i(N)|=2|S_r(t)|,
+\]
+where $t$ is the angle of a prime ideal above $p$, and $S_r$ is a step function on $\T$ which depends only on $r$. By a theorem going back to Hecke \cite{Hecke} and Rademacher \cite{Rademacher}, the angles of prime ideals are equidistributed. So the task is to show that, for most $r$ and most $t$, the number $|S_r(t)|$ has the size claimed in the theorem. We do this with the Fourier series of $S_r$.
+
+\emph{Upper bound.} Up to small factors, the $j$-th Fourier coefficient of $S_r$ has absolute value
+\[
+\frac1{j}\prod_{p\mid r}|2\cos(j\vartheta_p)|,
+\]
+with certain angles $\vartheta_p$. A typical $r$ has about $\frac12\log\log N$ split prime factors, and the mean value of $|2\cos u|$ is $4/\pi$. So we expect the product to be about $(4/\pi)^{\frac12\log\log N}=(\log N)^\gamma$ on average. Summing over $j$ costs only a power of $\log\log N$, and this gives the upper bound. Erd\H os and Hall \cite{EH} used an argument of this kind to bound the discrepancy of the angles of Gaussian integers of given norm, for almost all norms. A similar result was obtained earlier by K\'atai and K\"ornyei \cite{KK}, and Dias \cite{Dias} treated imaginary quadratic fields.
+
+\emph{Lower bound.} There are two steps. First, a second moment argument shows that at least one Fourier coefficient really is as large as $(\log N)^{\gamma-o(1)}$. Secondly, we have to exclude that the large terms of the Fourier series cancel. This is the main new point. We show in Proposition \ref{prop:norel} that, for most $r$, the frequencies $j$ of the large terms satisfy no linear relation with small integer coefficients. Therefore the large terms behave like independent random waves as $t$ varies, and the sum of such waves is rarely much smaller than its standard deviation. The proof that there are no relations rests on an inequality between two explicit constants,
+\[
+\log2-\tfrac12=0.193\ldots<\log\tfrac4\pi=0.241\ldots,
+\]
+see Lemma \ref{lem:key}.
+
+The fine-scale distribution of the angles of lattice points on circles was recently determined by Kurlberg and Lester \cite{KL}, who proved that it is Poissonian for almost all radii. Our problem concerns a fixed arc instead of short arcs, and the angles are counted with signs.
+
+\subsection{Organization}
+Section \ref{sec:prelim} fixes the notation and collects the facts we use from standard books. Section \ref{sec:ideals} expresses the coefficients in terms of ideals of $K$ and computes the Fourier coefficients of $S_r$. Section \ref{sec:hecke} contains the equidistribution of prime ideals. In Section \ref{sec:reduction} we reduce Theorem \ref{thm:main} to a statement about a random integer $r$ (Proposition \ref{prop:main}). Sections \ref{sec:typical}, \ref{sec:relations} and \ref{sec:end} prove this statement.
+
+\section{Notation and prerequisites}\label{sec:prelim}
+
+\subsection{General notation}
+The letters $p$ and $N$ always denote a prime number and the index of a coefficient. We write $\log$ for the natural logarithm, $\e(x)=e^{2\pi ix}$, and $\one_A$ for the indicator function of a set or an event $A$. The notation $p^e\,\|\,n$ means that $p^e$ divides $n$ and $p^{e+1}$ does not. The symbols $O$, $o$, $\ll$ and $\asymp$ have their usual meaning. Implied constants may depend on quantities that are declared to be fixed. Probabilities and expectations are denoted by $\Prob$ and $\E$. We say that an event holds \emph{with high probability} if its probability tends to $1$ as the main parameter $Y$ tends to infinity.
+
+\subsection{The field \texorpdfstring{$K$}{K}}\label{subsec:K}
+For the basic theory of number fields we refer to \cite[Chapter I]{Neukirch}. The field $K=\Q(\sqrt{10})$ has discriminant $40$. A bar denotes conjugation in $K$, and $\N$ denotes the norm of elements and ideals. An element $\alpha\in K$ is \emph{totally positive} if $\alpha>0$ and $\bar\alpha>0$. The unit $3+\sqrt{10}$ is fundamental and has norm $-1$. So the totally positive units are the powers of
+\begin{equation}\label{eq:omega}
+\omega=(3+\sqrt{10})^2=19+6\sqrt{10}=19+3\sqrt{40}.
+\end{equation}
+A prime $p\nmid10$ is \emph{split} in $K$ if $\chi_{40}(p)=1$, and \emph{inert} if $\chi_{40}(p)=-1$. The primes $2$ and $5$ are ramified. An integer $n\ge1$ prime to $10$ is the norm of an ideal if and only if every inert prime divides it to an even power. Let
+\[
+U=\{u\in(\Z/40\Z)^\times:\chi_{40}(u)=1\},
+\]
+a group of order $8$. By Dirichlet's theorem every class in $U$ contains infinitely many primes, and these are split. If $\fa$ is an ideal prime to $10$, then the class of $\N\fa$ modulo $40$ lies in $U$.
+
+We shall need that the class number of $K$ is $2$, and that the prime ideal $\fp_2$ above $2$ is not principal. Indeed, by Minkowski's bound \cite[Chapter I, \S6]{Neukirch} every ideal class contains an integral ideal of norm at most $\sqrt{40}/2<4$. The element $4+\sqrt{10}$ has norm $6$, so each prime ideal above $3$ lies in the class of $\fp_2$ or of its inverse. These two classes are equal, because $\fp_2^2=(2)$. Finally, $\fp_2$ is not principal since $x^2-10z^2=\pm2$ has no solutions modulo $5$.
+
+\subsection{Facts from analytic number theory}\label{subsec:ANT}
+We use the following standard results.
+
+\smallskip
+(F1) \emph{Mertens' theorem for progressions} \cite[Corollary 4.12]{MV}. For split primes it gives
+\[
+\sum_{\substack{p\le x\\\chi_{40}(p)=1}}\frac1p=\frac12\log\log x+O(1),\qquad
+\prod_{\substack{p\le x\\\chi_{40}(p)=1}}\Bigl(1-\frac1p\Bigr)^{-1}\asymp\sqrt{\log x}.
+\]
+
+(F2) \emph{An upper bound for sums of multiplicative functions} \cite{HR}, \cite[Theorem III.3.5]{Tenenbaum}. If $F$ is a multiplicative function with $0\le F\le1$, then for $x\ge2$
+\[
+\sum_{n\le x}F(n)\ll\frac x{\log x}\sum_{n\le x}\frac{F(n)}n\ll\frac x{\log x}\exp\Bigl(\sum_{p\le x}\frac{F(p)}p\Bigr).
+\]
+
+(F3) \emph{The Selberg--Delange method} \cite[Theorem II.5.2]{Tenenbaum}. It gives asymptotic formulas for $\sum_{n\le x}F(n)$ when the Dirichlet series of $F$ behaves like a power of the Riemann zeta function near the line $\operatorname{Re}s=1$.
+
+\subsection{Facts from Fourier analysis and probability}\label{subsec:FP}
+(F4) \emph{Fej\'er's theorem} \cite[Chapter I, \S2]{Katznelson}. The Fej\'er means of a continuous function $F$ on $\R/\Z$ are trigonometric polynomials which converge uniformly to $F$. They have the same mean value as $F$, and they are positive if $F\ge0$ and $F$ is not identically zero. Also, continuous functions on $(\R/\Z)^n$ can be approximated uniformly by trigonometric polynomials.
+
+\smallskip
+(F5) \emph{The Erd\H os--Tur\'an inequality} \cite[Chapter 2, Theorem 2.5]{KN}. For points $x_1,\dots,x_n\in\R/\Z$, every arc $A$ of length $|A|$, and every integer $M\ge1$,
+\[
+\bigl|\#\{v:x_v\in A\}-n|A|\bigr|\ll\frac nM+\sum_{j=1}^M\frac1j\Bigl|\sum_{v=1}^n\e(jx_v)\Bigr|.
+\]
+
+(F6) \emph{The method of moments} \cite[Theorems 30.1 and 30.2]{Billingsley}. If $X$ is a random variable with $\E e^{c|X|}<\infty$ for some $c>0$, then the distribution of $X$ is determined by its moments. If moreover $\E X_n^\nu\to\E X^\nu$ for every integer $\nu\ge1$, then $X_n$ converges to $X$ in distribution.
+
+\smallskip
+Besides these we use Markov's and Chebyshev's inequalities, and the central limit theorem in Lindeberg's form \cite[Theorem 27.2]{Billingsley}.
+
+\section{The coefficients in terms of ideals}\label{sec:ideals}
+
+\subsection{Ideals of norm congruent to 1 or 9 modulo 40}
+
+\begin{lemma}\label{lem:genus}
+Let $\fa$ be an integral ideal of $K$ prime to $10$, and suppose that $\N\fa\equiv1$ or $9\pmod{40}$. Then $\fa=(x+y\sqrt{40})$ for some $x,y\in\Z$ such that $x+y\sqrt{40}$ is totally positive. Moreover $x\equiv\pm1\pmod{10}$ in the first case, and $x\equiv\pm3\pmod{10}$ in the second case.
+\end{lemma}
+\begin{proof}
+Let $n=\N\fa$. Suppose that $\fa$ is not principal. Since the class number is $2$ and $\fp_2$ is not principal, $\fa\fp_2=(x+z\sqrt{10})$ with $x,z\in\Z$, and $x^2-10z^2=\pm2n$. So $x$ is even, say $x=2x'$, and $2x'^2\equiv\pm n\equiv\pm1\pmod5$. This is impossible because $2$ is not a square modulo $5$, while $\pm1$ are squares. Hence $\fa$ is principal. Since $3+\sqrt{10}$ has norm $-1$, there is a generator $x+z\sqrt{10}$ of positive norm, and after a change of sign it is totally positive. Now $x^2-10z^2=n\equiv1\pmod8$. So $x$ is odd, hence $10z^2\equiv0\pmod8$, and $z=2y$ is even. Finally $x^2\equiv n\pmod5$ gives $x\equiv\pm1$ or $x\equiv\pm2\pmod5$, respectively. As $x$ is odd, the claim follows.
+\end{proof}
+
+\subsection{The sign character}
+Let $\Ideals$ be the group of fractional ideals of $K$ prime to $10$. Let $\HH\subset\Ideals$ be the subgroup of all ideals $(\alpha)$ such that $\alpha=x+y\sqrt{40}$ is totally positive, $x$ and $y$ are rational numbers whose denominators are prime to $10$, and $x\equiv\pm1\pmod{10}$. Here and below, congruences between such rational numbers are understood in the ring of fractions with denominator prime to $10$. Such a number is called even or odd according to its class modulo $2$. For $\alpha$ as above put
+\begin{equation}\label{eq:w}
+w(\alpha)=\chi(x)(-1)^y,\qquad\chi(x)=\begin{cases}+1&\text{if }x\equiv1\pmod{10},\\-1&\text{if }x\equiv-1\pmod{10}.\end{cases}
+\end{equation}
+If $\beta=u+v\sqrt{40}$ is another element of this kind, then $\alpha\beta=(xu+40yv)+(xv+yu)\sqrt{40}$. As $x$ and $u$ are odd, $xv+yu$ has the same parity as $y+v$. Therefore $w(\alpha\beta)=w(\alpha)w(\beta)$. For the unit \eqref{eq:omega} we have $w(\omega)=\chi(19)(-1)^3=1$. Hence $w(\alpha)$ depends only on the ideal $(\alpha)$, and $w$ is a homomorphism $\HH\to\{\pm1\}$. It is clear from \eqref{eq:w} that
+\begin{equation}\label{eq:wbar}
+w(\bar\fa)=w(\fa)\qquad(\fa\in\HH).
+\end{equation}
+
+\subsection{Angles}
+Let
+\[
+L=\log\omega=3.637\ldots,\qquad\T=\R/L\Z,
+\]
+and let $\|t\|$ be the distance of $t\in\T$ from $0$. For a totally positive $\alpha\in K$ we define the \emph{angle}
+\[
+\theta(\alpha)=\tfrac12\log(\alpha/\bar\alpha).
+\]
+Since $\theta(\omega)=L$, the class of $\theta(\alpha)$ in $\T$ depends only on the ideal $(\alpha)$. The groups $\T$ and $\C^1=\{z\in\C:|z|=1\}$ are divisible. A homomorphism from a subgroup of an abelian group to a divisible group always extends to the whole group \cite[Chapter XX, \S4]{Lang}. So we can fix homomorphisms
+\[
+\theta:\Ideals\to\T\qquad\text{and}\qquad\psi:\Ideals\to\C^1
+\]
+such that $\theta((\alpha))=\theta(\alpha)$ for all totally positive $\alpha$ with $(\alpha)\in\Ideals$, and $\psi=w$ on $\HH$. The choice of these extensions does not matter. Note that $\theta(\bar\fa)=-\theta(\fa)$ for all $\fa\in\Ideals$, because $\fa\bar\fa$ is generated by a positive rational number.
+
+\subsection{The formula for the coefficients}
+Let
+\[
+h=\operatorname{artanh}\sqrt{2/5}=0.745\ldots,\qquad I=(-h,h).
+\]
+As $2h<L$, we may view $I$ as an arc of $\T$. For an integer $r\ge1$ prime to $10$ put
+\begin{equation}\label{eq:Sr}
+S_r(t)=\sum_{\N\fb=r}\psi(\fb)\,\one_I(t+\theta(\fb))\qquad(t\in\T),
+\end{equation}
+where $\fb$ runs over the integral ideals of norm $r$.
+
+\begin{lemma}\label{lem:coef}
+Let $i\in\{0,1\}$ and let $m$ be as in \eqref{eq:m}.
+\begin{enumerate}
+\item There is a constant $c_i\in\C^1$ such that $\displaystyle a_i(N)=c_i\sum_{\N\fa=m}\psi(\fa)\,\one_I(\theta(\fa))$.
+\item Suppose that $m=pr$, where $p$ is a split prime not dividing $r$. Let $\fp$ be a prime ideal above $p$. Then $|a_i(N)|=2|S_r(\theta(\fp))|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Let $i=0$. In \eqref{eq:A0} there are two kinds of terms. The terms with exponent $N=n(5n+1)/2-j^2$ satisfy $40N+1=(10n+1)^2-40j^2$ and have sign $(-1)^j$. The terms with exponent $N=n(5n+1)/2+4n+2-j^2$ satisfy $40N+1=(10n+9)^2-40j^2$ and have sign $-(-1)^j$. Put $y=j$, and $x=10n+1$ or $x=10n+9$, respectively. In both cases the condition $|j|\le n$ is equivalent to $|y|<x/10$, and the sign is $\chi(x)(-1)^y$. As $n$ varies, $x$ runs through all positive integers congruent to $\pm1$ modulo $10$. Hence
+\begin{equation}\label{eq:a0xy}
+a_0(N)=\sum_{\substack{x>0,\ x\equiv\pm1\,(10)\\x^2-40y^2=m,\ |y|<x/10}}\chi(x)(-1)^y .
+\end{equation}
+Let $\alpha=x+y\sqrt{40}$ be totally positive. Then $\theta(\alpha)=\operatorname{artanh}(y\sqrt{40}/x)$ as a real number. Since $\sqrt{40}/10=\sqrt{2/5}$, the condition $|y|<x/10$ means that $\theta(\alpha)\in(-h,h)$. As $2h<L$, every ideal has at most one totally positive generator with this property. By Lemma \ref{lem:genus} all ideals of norm $m$ have generators of the required form. So \eqref{eq:a0xy} is the claim with $c_0=1$.
+
+Let $i=1$. The exponents in \eqref{eq:A1} satisfy $40N+9=(10n+3)^2-40j^2$ with sign $(-1)^j$, or $40N+9=(10n+7)^2-40j^2$ with sign $-(-1)^j$. So the same argument applies, with $\chi(x)$ replaced by $\chi_1(x)=1$ for $x\equiv3$ and $\chi_1(x)=-1$ for $x\equiv-3\pmod{10}$. Put $w_1(x+y\sqrt{40})=\chi_1(x)(-1)^y$. If $\alpha$ and $\alpha'$ are generators as in the second case of Lemma \ref{lem:genus}, then $(\alpha/\alpha')\in\HH$ and, as before, $w_1(\alpha)=w_1(\alpha')w(\alpha/\alpha')$. So $w_1(\alpha)/\psi((\alpha))$ is the same for all these $\alpha$, and we take it as $c_1$.
+
+(2) The ideals of norm $m=pr$ are the products $\fb\fp$ and $\fb\bar\fp$ with $\N\fb=r$, and they are all different. Conjugation interchanges the two families. It leaves the weight $c_i\psi$ unchanged, because $w$ and $w_1$ are invariant under $y\mapsto-y$. It replaces $\theta$ by $-\theta$, and $I=-I$. So both families contribute the same amount to the sum in (1). Therefore $a_i(N)=2c_i\psi(\fp)S_r(\theta(\fp))$.
+\end{proof}
+
+\subsection{The twisted angle}
+For $\fa\in\Ideals$ we define
+\[
+\varphi(\fa)=\theta(\fa)-\theta(\bar\fa)\in\T .
+\]
+
+\begin{lemma}\label{lem:phi}
+\begin{enumerate}
+\item If $\fb$ and $\fb'$ are integral ideals prime to $10$ with $\N\fb\equiv\N\fb'\pmod{40}$, then $\fb/\fb'\in\HH$. In particular $\psi(\fb)/\psi(\fb')=\pm1$.
+\item Let $\fa$ be an integral ideal prime to $10$. Then $\fa/\bar\fa=(\lambda)$ for some totally positive $\lambda$ of norm $1$, and $\varphi(\fa)$ is the class of $\log\lambda$ in $\T$.
+\item There is a character $s:U\to\{\pm1\}$ such that $\psi(\fa)/\psi(\bar\fa)=s(\N\fa)$ for all integral ideals $\fa$ prime to $10$. It satisfies $s(3)=1$ and $s(13)=-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Choose an integral ideal $\fc$ prime to $10$ with $\N(\fb\fc)\equiv1\pmod{40}$. Then $\fb\fc$ and $\fb'\fc$ lie in $\HH$ by Lemma \ref{lem:genus}, and so does their quotient.
+
+(2) By (1), $\fa/\bar\fa=(\lambda)\in\HH$ with $\lambda$ totally positive. Its norm is a positive unit of $\Q$, so it is $1$. Hence $\bar\lambda=\lambda^{-1}$ and $\varphi(\fa)=\theta(\lambda)=\frac12\log(\lambda/\bar\lambda)=\log\lambda$.
+
+(3) The map $\fa\mapsto\psi(\fa)/\psi(\bar\fa)$ is a homomorphism on $\Ideals$, and it is trivial on $\HH$ by \eqref{eq:wbar}. By (1), its value at an integral ideal depends only on the norm modulo $40$. It is $\pm1$ by (1). This gives the character $s$.
+
+The element $7+2\sqrt{10}$ has norm $9$ and is not divisible by $3$, so it generates $\fp_3^2$ for one of the prime ideals $\fp_3$ above $3$. Hence $\fp_3/\bar\fp_3$ is generated by
+\begin{equation}\label{eq:kappa}
+\frac{7+2\sqrt{10}}3=\frac73+\frac13\sqrt{40}.
+\end{equation}
+Here $\frac73\equiv-1\pmod{10}$ and $\frac13$ is odd, so $s(3)=(-1)(-1)=1$. Similarly $23+3\sqrt{40}$ has norm $169$ and is not divisible by $13$. So for a prime ideal $\fp_{13}$ above $13$ the ideal $\fp_{13}/\bar\fp_{13}$ is generated by $\frac{23}{13}+\frac3{13}\sqrt{40}$. Here $\frac{23}{13}\equiv1\pmod{10}$ and $\frac3{13}$ is odd, so $s(13)=-1$.
+\end{proof}
+
+\subsection{The Fourier coefficients of \texorpdfstring{$S_r$}{S\_r}}
+The number \eqref{eq:kappa} is equal to
+\[
+\frac{10+\sqrt{40}}{10-\sqrt{40}}=\frac{1+\sqrt{2/5}}{1-\sqrt{2/5}}=e^{2h} .
+\]
+So the edge of the cone in \eqref{eq:a0xy} is related to the prime $3$: by Lemma \ref{lem:phi}(2),
+\begin{equation}\label{eq:phi3}
+\varphi(\fp_3)=2h\quad\text{in }\T .
+\end{equation}
+We fix this $\fp_3$, and for every other split prime $p$ we fix one prime ideal $\fp$ above $p$. Let $\tau_K(n)$ be the number of integral ideals of norm $n$. For $j\in\Z$ let
+\[
+\widehat S_r(j)=\frac1L\int_\T S_r(t)\,\e(-jt/L)\,dt .
+\]
+
+\begin{lemma}\label{lem:fourier}
+Let $r=3^bc$ with $3\nmid c$ be the norm of an ideal prime to $10$. For $j\ne0$ we have
+\[
+|\widehat S_r(j)|=\frac1{\pi|j|}\,\Bigl|\sin\frac{\pi j\,\varphi(\fp_3^{b+1})}L\Bigr|\prod_{\substack{p^e\|c\\p\ \mathrm{split}}}\Bigl|\sum_{n=0}^es(p)^n\,\e\Bigl(\frac{nj\varphi(\fp)}L\Bigr)\Bigr| .
+\]
+If there is a split prime $p\ne3$ with $p\,\|\,r$ and $s(p)=-1$, then $\widehat S_r(0)=0$.
+\end{lemma}
+\begin{proof}
+The ideals of norm $r$ are the products $\fp_3^n\bar\fp_3^{\,b-n}\fc$ with $0\le n\le b$ and $\N\fc=c$. By \eqref{eq:phi3}, $\theta(\fp_3^n\bar\fp_3^{\,b-n})=b\theta(\bar\fp_3)+2nh$. Since $s(3)=1$, we have $\psi(\fp_3^n\bar\fp_3^{\,b-n})=\psi(\fp_3)^b$. Therefore
+\[
+S_r(t)=\psi(\fp_3)^b\sum_{\N\fc=c}\psi(\fc)F_b(t+\theta(\fc)),\qquad F_b(t)=\sum_{n=0}^b\one_I\bigl(t+b\theta(\bar\fp_3)+2nh\bigr).
+\]
+The function $F_b$ is a sum of indicator functions of $b+1$ arcs of length $2h$ whose centres are spaced by $2h$. So these arcs fit together end to end. Apart from finitely many points, $F_b$ is the function on $\T$ obtained by wrapping the indicator function of a real interval of length $2(b+1)h$ around the circle. Hence $|\widehat F_b(j)|=|\sin(2\pi j(b+1)h/L)|/(\pi|j|)$ for $j\ne0$, and $2(b+1)h=\varphi(\fp_3^{b+1})$ in $\T$. We conclude that, for all $j$,
+\[
+|\widehat S_r(j)|=|\widehat F_b(j)|\,\Bigl|\sum_{\N\fc=c}\psi(\fc)\,\e\bigl(j\theta(\fc)/L\bigr)\Bigr| .
+\]
+The last sum is multiplicative in $c$. For an inert prime there is only one ideal of given norm, and it contributes a factor of absolute value $1$. For a split prime with $p^e\|c$ the ideals of norm $p^e$ are $\fp^n\bar\fp^{\,e-n}=\bar\fp^{\,e}(\fp/\bar\fp)^n$ with $0\le n\le e$. By Lemma \ref{lem:phi}(3) and the definition of $\varphi$ they contribute the factor in the lemma. If $j=0$ and $e=1$, this factor is $|1+s(p)|$, which proves the last claim.
+\end{proof}
+
+\begin{remark}
+For $b\ge1$ the neighbouring arcs in $F_b$ have a common endpoint, where their jumps cancel. If the total length $2(b+1)h$ were a multiple of $L$, then all jumps would cancel. This does not happen here, but it is what happens for the function $\sigma(q)$ discussed in the introduction, whose cone is a fundamental domain.
+\end{remark}
+
+\subsection{Primitive ideals with a given twisted angle}
+We call an integral ideal prime to $10$ \emph{primitive} if it is not divisible by any integer greater than $1$. For example, $\fp^n$ is primitive for every split prime $p$ and $n\ge0$.
+
+\begin{lemma}\label{lem:lattice}
+\begin{enumerate}
+\item If $\fd\ne(1)$ is primitive, then $\|\varphi(\fd)\|\gg(\N\fd)^{-1/2}$.
+\item For every arc $A\subset\T$ and every $D\ge1$, the number of primitive ideals $\fd$ with $\N\fd\le D$ and $\varphi(\fd)\in A$ is $\ll1+|A|D$, where $|A|$ is the length of $A$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\fd$ be primitive. By Lemma \ref{lem:phi}(2) there is a totally positive $\lambda$ of norm $1$ with $\fd/\bar\fd=(\lambda)$ and $\varphi(\fd)=\log\lambda$ in $\T$. Multiplying $\lambda$ by a power of $\omega$ we can prescribe the real number $\log\lambda$ within its class modulo $L$. We always choose it in $[-L,L]$. Since $\lambda\bar\lambda=1$, the totally positive number $1+\lambda$ satisfies $(1+\lambda)/(1+\bar\lambda)=\lambda$. A suitable positive rational multiple of it has the form
+\[
+\alpha=x+y\sqrt{10}\quad\text{with coprime integers }x>0\text{ and }y,\qquad\alpha/\bar\alpha=\lambda .
+\]
+As $\fd$ is primitive, it is prime to $\bar\fd$. So $(\alpha)/(\bar\alpha)=\fd/\bar\fd$ implies $(\alpha)=\fd\fm$ with an integral ideal $\fm=\bar\fm$. No integer greater than $1$ divides $\alpha$, so $\fm$ is a product of different ramified prime ideals. Hence $\N\fm\mid10$ and
+\[
+x^2-10y^2\le10\,\N\fd .
+\]
+Moreover $\operatorname{artanh}(y\sqrt{10}/x)=\frac12\log\lambda$ is bounded, so $x\ll(\N\fd)^{1/2}$. Note that $(x,y)$ determines $\lambda$, and $\lambda$ determines $\fd$, because $\fd$ is primitive.
+
+(1) Choose $\lambda$ such that $|\log\lambda|=\|\varphi(\fd)\|$. Since $\fd\neq\bar\fd$, we have $\lambda\ne1$ and $y\ne0$. So $\|\varphi(\fd)\|\gg|y|/x\gg(\N\fd)^{-1/2}$.
+
+(2) We may assume that $|A|$ is small, and choose $\log\lambda$ in a fixed interval of length $|A|$. Then the slopes $y/x$ lie in an interval of length $O(|A|)$. The slopes of two different pairs $(x,y)$ and $(x',y')$ are different, since these are pairs of coprime integers with $x,x'>0$. So they differ by at least $1/(xx')\gg1/D$, and the bound follows.
+\end{proof}
+
+\section{Equidistribution of prime ideals}\label{sec:hecke}
+
+We need that the angles $\theta(\fp)$, and the twisted angles $\varphi(\fp)$ together with $\N\fp$ modulo $40$, are equidistributed. Results of this kind go back to Hecke \cite{Hecke}, and for real quadratic fields to Rademacher \cite{Rademacher}. We need a version with some uniformity.
+
+\begin{lemma}\label{lem:hecke}
+There is an absolute constant $c>0$ such that the following holds. Let $x\ge2$, let $j$ be an integer with $|j|\le\exp(c\sqrt{\log x})$, and let $\chi'$ be a character of $U$. Let $\xi$ be one of the characters of $\Ideals$ defined by
+\[
+\xi(\fa)=\e\bigl(j\theta(\fa)/L\bigr)\qquad\text{or}\qquad\xi(\fa)=\chi'(\N\fa)\,\e\bigl(j\varphi(\fa)/L\bigr).
+\]
+Assume that $j\ne0$, or that $\xi$ is of the second kind and $\chi'$ is nontrivial. Then, summing over prime ideals $\fp$ prime to $10$,
+\[
+\sum_{\N\fp\le x}\xi(\fp)\ll x\exp\bigl(-c\sqrt{\log x}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $j\ne0$. On principal ideals $(\alpha)$ with $\alpha$ totally positive and $\alpha\equiv1\pmod{40}$ the character $\xi$ is equal to $(\alpha/\bar\alpha)^{\pi ij/L}$ or $(\alpha/\bar\alpha)^{2\pi ij/L}$. So $\xi$ is a Hecke character (Gr\"ossencharakter) whose conductor divides a fixed ideal \cite[Chapter VII, \S6]{Neukirch}, and it has infinite order. So $\xi$ and $\xi^2$ are nontrivial, and the functions
+\[
+L(z,\xi)=\prod_{\fp}\bigl(1-\xi(\fp)(\N\fp)^{-z}\bigr)^{-1},\qquad L(z,\xi^2)
+\]
+are entire by Hecke's theorem \cite[Chapter VII, \S8]{Neukirch}. Here the products are over the prime ideals prime to $10$. If $\xi$ or $\xi^2$ comes from a Hecke character of smaller conductor, we have omitted at most two Euler factors. These are bounded above and below for $\operatorname{Re}z\ge\frac12$ and do not affect the argument. By their functional equations the functions are bounded by a fixed power of $|j|+|\operatorname{Im}z|+2$ for $\operatorname{Re}z\ge\frac12$. The inequality $3+4\cos u+\cos2u\ge0$ gives, for $\varrho>1$ and real $\tau$,
+\[
+\zeta_K(\varrho)^3\,|L(\varrho+i\tau,\xi)|^4\,|L(\varrho+2i\tau,\xi^2)|\gg1 .
+\]
+Since $L(z,\xi^2)$ has no pole on the line $\operatorname{Re}z=1$, the classical argument of de la Vall\'ee Poussin shows that $L(z,\xi)\neq0$ for $\operatorname{Re}z>1-c'/\log(|j|+|\operatorname{Im}z|+2)$, with an absolute constant $c'>0$. There are no exceptional zeros, for the same reason as in the case of complex Dirichlet characters; see \cite[Section 11.1]{MV}, and \cite[Theorem 5.10]{IK} for general $L$-functions. The bound for the sum over prime ideals follows from the zero-free region by contour integration, as in \cite[Theorem 5.13]{IK}.
+
+Let $j=0$ and let $\chi'$ be nontrivial. We extend $\chi'$ to a Dirichlet character modulo $40$. Apart from the factors at $2$ and $5$, $L(z,\xi)$ is the product of the Dirichlet $L$-functions of $\chi'$ and $\chi'\chi_{40}$. Both characters are nonprincipal. There are only finitely many of them, so the claim follows from the prime number theorem for arithmetic progressions \cite[Section 11.3]{MV}.
+\end{proof}
+
+Let $A\subset\T$ be an arc. We apply (F5) to the numbers $\theta(\fp)/L$ with $\N\fp\le x$ and with $M=\lfloor\exp(c\sqrt{\log x})\rfloor$. With Lemma \ref{lem:hecke} we obtain, for a possibly smaller constant $c>0$,
+\begin{equation}\label{eq:arc}
+\#\{\fp:\N\fp\le x,\ \theta(\fp)\in A\}=\frac{|A|}L\,\#\{\fp:\N\fp\le x\}+O\bigl(x\exp(-c\sqrt{\log x})\bigr).
+\end{equation}
+
+\section{Reduction to a random integer}\label{sec:reduction}
+
+\subsection{The random integer \texorpdfstring{$r$}{r}}
+Let $Y\ge100$ be a parameter which will tend to infinity. Let $\RR=\RR_Y$ be the set of all $r\ge1$ such that $r$ is the norm of an ideal prime to $10$ and all prime factors of $r$ are at most $Y$. By Section \ref{subsec:K} and (F1),
+\[
+V:=\sum_{r\in\RR}\frac1r=\prod_{\substack{p\le Y\\\chi_{40}(p)=1}}\Bigl(1-\frac1p\Bigr)^{-1}\prod_{\substack{p\le Y,\ p\nmid10\\\chi_{40}(p)=-1}}\Bigl(1-\frac1{p^2}\Bigr)^{-1}\asymp\sqrt{\log Y}.
+\]
+From now on $r$ denotes a random element of $\RR$ with distribution
+\[
+\Prob(r=r_0)=\frac1{r_0V}\qquad(r_0\in\RR),
+\]
+and $t$ denotes a random point of $\T$ which is uniformly distributed and independent of $r$. The exponents of different primes in $r$ are independent. If $d$ is composed of split primes up to $Y$, then $\Prob(d\mid r)=1/d$. In Sections \ref{sec:typical}--\ref{sec:end} we shall prove:
+
+\begin{proposition}\label{prop:main}
+For every fixed $\eps>0$ we have, with high probability as $Y\to\infty$,
+\[
+(\log Y)^{\gamma-\eps}<|S_r(t)|<(\log Y)^{\gamma+\eps}.
+\]
+\end{proposition}
+
+\subsection{Proof of Theorem \ref{thm:main}, assuming Proposition \ref{prop:main}}
+Let $Y=40X+9$ and $0<\delta<\frac12$. We consider the norms $m\le Y$ that correspond to admissible integers $N\le X$. They are prime to $10$. Let $p$ be the largest prime factor of $m$.
+
+\emph{Discarding exceptional $m$.} Let $F(n)=1$ if $n$ is the norm of an ideal prime to $10$ and all prime factors of $n$ are at most $Y^\delta$, and $F(n)=0$ otherwise. By (F2) and (F1), the number of $m$ with $p\le Y^\delta$ is
+\[
+\ll\frac Y{\log Y}\exp\Bigl(\sum_{\substack{p\le Y^\delta\\\chi_{40}(p)=1}}\frac1p\Bigr)\ll\frac{\delta^{1/2}Y}{\sqrt{\log Y}} .
+\]
+The number of $m$ with $p>Y^\delta$ and $p^2\mid m$ is at most $\sum_{n>Y^\delta}Y/n^2\ll Y^{1-\delta}$. We also discard all $m\le Y^{1/2}$.
+
+\emph{The remaining $m$.} Write $m=pr$. Then $p>Y^\delta$, $p\nmid r$ and $r\in\RR$. The prime $p$ is split, because it divides the norm $m$ exactly once. Let $Z_r$ be the set of all $t\in\T$ such that $|S_r(t)|$ does not lie between $(\log Y)^{\gamma-\eps/2}$ and $(\log Y)^{\gamma+\eps/2}$. As $m>Y^{1/2}$, we have $\log N\asymp\log Y$. So, if $Y$ is large and $N$ violates the inequalities in Theorem \ref{thm:main}, then $\theta(\fp)\in Z_r$ by Lemma \ref{lem:coef}(2). By \eqref{eq:Sr} the function $S_r$ is a combination of indicator functions of $\tau_K(r)$ arcs. So $Z_r$ is a union of $O(\tau_K(r))$ disjoint arcs, some of which may be single points. Let $|Z_r|$ be its total length. Given $r$, we have $p\le Y/r$ and $Y/r>Y^\delta$. By \eqref{eq:arc} the number of possible primes $p$ is
+\[
+\ll\frac{|Z_r|}L\cdot\frac Y{r\,\delta\log Y}+\tau_K(r)\,\frac Yr\exp\bigl(-c\sqrt{\delta\log Y}\bigr).
+\]
+We sum this over $r\in\RR$. Since $\sum_{r\in\RR}\tau_K(r)/r\ll\prod_{\chi_{40}(p)=1,\,p\le Y}(1-1/p)^{-2}\ll\log Y$, the second terms contribute $o(Y/\log Y)$. The first terms contribute
+\[
+\ll\frac Y{\delta\log Y}\sum_{r\in\RR}\frac1r\cdot\frac{|Z_r|}L=\frac{YV}{\delta\log Y}\,\Prob(t\in Z_r)\ll\frac{Y}{\delta\sqrt{\log Y}}\,\Prob(t\in Z_r).
+\]
+For fixed $\delta$ this is $o(Y/\sqrt{\log Y})$ by Proposition \ref{prop:main}. Altogether the number of exceptional $N$ is at most $(O(\delta^{1/2})+o_\delta(1))X/\sqrt{\log X}$. Since $\delta$ can be taken arbitrarily small, Theorem \ref{thm:main} follows.\qed
+
+\subsection{Proof of Corollary \ref{cor:count}}
+By Theorem \ref{thm:main}, for all but $o(X/\sqrt{\log X})$ admissible $N\le X$ the absolute value $|a_i(N)|$ is larger than any given constant. This proves the second claim. For the first claim it remains to show that the number of admissible $N\le X$ is asymptotic to $CX/\sqrt{\log X}$.
+
+Let $F(n)=1$ if $n$ is the norm of an ideal prime to $10$, and $F(n)=0$ otherwise. Let $\chi'$ be a character of $U$. The Dirichlet series of $F\chi'$ is
+\[
+\prod_{\chi_{40}(p)=1}\bigl(1-\chi'(p)p^{-z}\bigr)^{-1}\prod_{p\nmid10,\ \chi_{40}(p)=-1}\bigl(1-\chi'(p^2)p^{-2z}\bigr)^{-1}.
+\]
+If $\chi'$ is extended to a Dirichlet character modulo $40$, this is the square root of the product of the $L$-functions of $\chi'$ and $\chi'\chi_{40}$, multiplied by a function which is regular for $\operatorname{Re}z>\frac12$. So we can apply (F3). For nontrivial $\chi'$ we get $\sum_{n\le Y}F(n)\chi'(n)=o(Y/\sqrt{\log Y})$. For trivial $\chi'$ we get $\sum_{n\le Y}F(n)\sim\pi^{-1/2}PY/\sqrt{\log Y}$ with
+\[
+P=\Bigl(\frac12\cdot\frac45\Bigr)^{1/2}\prod_{\chi_{40}(p)=1}\Bigl(1-\frac1p\Bigr)^{-1/2}\prod_{p\nmid10,\ \chi_{40}(p)=-1}\Bigl(1-\frac1p\Bigr)^{1/2}\Bigl(1-\frac1{p^2}\Bigr)^{-1}.
+\]
+The product is taken over all primes in increasing order. Its factors with $p\nmid10$ combine to $\bigl(L(1,\chi_{40})\prod_{\chi_{40}(p)=-1}(1-p^{-2})^{-1}\bigr)^{1/2}$. By orthogonality of the $8$ characters of $U$, the norms up to $Y$ are equidistributed among the $8$ classes of $U$. With $Y\sim40X$ the number of admissible $N\le X$ is therefore asymptotic to
+\[
+\frac18\cdot\frac{P}{\sqrt\pi}\cdot\frac{40X}{\sqrt{\log X}}=\frac{CX}{\sqrt{\log X}}.
+\]
+This completes the proof.\qed
+
+\section{Typical Fourier coefficients}\label{sec:typical}
+
+\subsection{Small and large primes}
+The rest of the paper is devoted to the proof of Proposition \ref{prop:main}. Put $\LL=\log\log Y$ and
+\[
+T_0=\exp(\LL^4),\qquad\delta_0=\exp(-\sqrt\LL),\qquad q_0=(\log\LL)^3 .
+\]
+We write $r=\rs\rl$. Here $\rl$ (the ``large'' part) is composed of the split primes $p>T_0$ which divide $r$, with their multiplicities. The ``small'' part $\rs$ contains all other prime factors of $r$. Let $k$ be the number of different primes dividing $\rl$. A typical $r$ has $k\approx\frac12\LL$. The large primes produce the main effect, because their twisted angles are equidistributed to a precision which is better than any power of $\log Y$. The small primes do not have this property, and we only need to know that they do no harm.
+
+\begin{lemma}\label{lem:good}
+Let $\eps_1>0$ be fixed. With high probability the following statements hold.
+\begin{enumerate}
+\item The number $\rl$ is squarefree, and all prime factors of $\rs$ are at most $T_0$.
+\item $|k-\frac12\LL|\le\eps_1\LL$.
+\item $\tau_K(\rs)\le\LL^3$, and $\rs$ has at most $(\log\LL)^2$ different prime factors.
+\item Let $3^b\|\rs$, and let $p$ be a split prime and $e\ge0$ such that either $p=3$ and $e=b$, or $p\ne3$, $e\ge1$ and $p^e\|\rs$. Then $\|q\,\varphi(\fp^{e+1})\|>2\delta_0$ for all integers $1\le q\le q_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) If the statement fails, then $p^2\mid r$ for some $p>T_0$. The probability of this is at most $\sum_{n>T_0}n^{-2}=o(1)$.
+
+(2) The number $k$ is a sum of independent random variables with values in $\{0,1\}$. By (F1) its mean is $\frac12(\LL-4\log\LL)+O(1)$. Its variance is at most its mean. So the claim follows from Chebyshev's inequality.
+
+(3) By (1) we may replace $\rs$ by its largest divisor $\rs'$ composed of primes up to $T_0$. By independence and (F1), $\E\tau_K(\rs')\ll\prod_{p\le T_0,\,\chi_{40}(p)=1}(1+1/p)\ll\sqrt{\log T_0}=\LL^2$, and the expected number of primes dividing $\rs'$ is $O(\log\log T_0)=O(\log\LL)$. Use Markov's inequality.
+
+(4) We treat primes up to $\LL$ and larger primes separately.
+
+Let $p\le\LL$. The part of $r$ composed of primes up to $\LL$ has a logarithm with expectation $O(\log\LL)$. So with high probability this part is at most $\exp((\log\LL)^2)$. Then $\fd=\fp^{q(e+1)}$ is a primitive ideal different from $(1)$ with $\N\fd\le\exp(O((\log\LL)^5))$. By Lemma \ref{lem:lattice}(1), $\|\varphi(\fd)\|\ge\exp(-O((\log\LL)^5))>2\delta_0$ for large $Y$.
+
+Let $\LL<p\le T_0$. With high probability no square of a prime $p>\LL$ divides $r$. So we may assume that $e=1$. Suppose that $\|2q\,\varphi(\fp)\|\le2\delta_0$ for some $q\le q_0$. Then $\varphi(\fp)$ has distance at most $\delta_0/q$ from one of the $2q$ solutions $x\in\T$ of $2qx=0$. By Lemma \ref{lem:lattice}(2), applied to these $2q$ arcs, the number of such $p\le D$ is $\ll q+\delta_0D$ for every $D\ge1$. Decomposing the range of $p$ into dyadic intervals, we see that the probability that $r$ is divisible by such a prime is
+\[
+\ll\sum_{q\le q_0}\ \sum_{\substack{D=2^n\\\LL\le D\le2T_0}}\frac{q+\delta_0D}D\ll\frac{q_0^2}\LL+q_0\,\delta_0\log T_0=o(1).\qedhere
+\]
+\end{proof}
+
+\subsection{Conditioning on the small primes}\label{subsec:condition}
+From now on we fix a small constant $\eps_1>0$, and we fix values of $\rs$ and $k$ for which statements (1)--(4) of Lemma \ref{lem:good} can hold. We condition on these values and on the event that $\rl$ is squarefree. It suffices to prove Proposition \ref{prop:main} for the conditional probability, provided that \emph{all estimates are uniform in $\rs$ and $k$}. This will be the case throughout. Note that $k\asymp\LL$. In particular, every fixed power of $\LL$ is $e^{o(k)}$.
+
+Under the conditional probability, $\rl$ is a product of $k$ different split primes in $(T_0,Y]$, and a given product of this kind occurs with probability proportional to $1/\rl$. We can describe this as follows. Let $p_1,\dots,p_k$ be independent random primes, each of which takes the value $p$ with probability proportional to $1/p$, where $p$ runs over the split primes in $(T_0,Y]$. If we condition on $p_1,\dots,p_k$ being different, then $p_1\cdots p_k$ has the distribution of $\rl$. The probability that two of the $p_v$ are equal is $O(k^2/T_0)=o(1)$. So an event that has high probability for independent $p_v$ also has high probability when the $p_v$ are conditioned to be different. \emph{In the rest of this section and in Section \ref{sec:relations} we therefore assume that $p_1,\dots,p_k$ are independent.} In Section \ref{sec:end} we return to different primes. For each $v$ let $\fp_v$ be one of the two prime ideals above $p_v$, each chosen with probability $\frac12$, independently of everything else. Put
+\[
+y_v=\varphi(\fp_v)/L\in\R/\Z,\qquad s_v=s(p_v)\in\{1,-1\}.
+\]
+
+\begin{lemma}\label{lem:char}
+There is an absolute constant $c>0$ such that, for $1\le v\le k$ and all integers $n$ with $|n|\le\exp(c\LL^2)$ and $g\in\{0,1\}$ with $(n,g)\neq(0,0)$,
+\[
+\E\bigl[s_v^{\,g}\,\e(ny_v)\bigr]\ll\exp(-c\LL^2).
+\]
+\end{lemma}
+\begin{proof}
+The left side is a constant multiple of $\sum s(\N\fp)^g\e(n\varphi(\fp)/L)/\N\fp$, where the sum is over the prime ideals above split primes in $(T_0,Y]$, and the constant is $O(1/\LL)$. The character $s$ is nontrivial by Lemma \ref{lem:phi}(3). So the claim follows from Lemma \ref{lem:hecke} by partial summation, since $\sqrt{\log T_0}=\LL^2$. (The ideals above inert primes have norm $p^2$ and are negligible.)
+\end{proof}
+
+We equip $(\R/\Z)\times\{1,-1\}$ with the uniform probability measure, and write $\int F(y,\sigma)\,dy\,d\sigma$ for the corresponding integral. Lemma \ref{lem:char} says that the pairs $(y_v,s_v)$ are very nearly uniformly distributed. We shall often use it in the following form. Let $F$ be a fixed continuous function on $(\R/\Z)^n\times\{1,-1\}$, and let $B$ be a fixed power of $\log Y$. Then
+\begin{equation}\label{eq:unif}
+\E F(J_1y_v,\dots,J_ny_v,s_v)=\int F(J_1y,\dots,J_ny,\sigma)\,dy\,d\sigma+o(1),
+\end{equation}
+uniformly for integers $|J_1|,\dots,|J_n|\le B$. To see this, approximate $F$ by a trigonometric polynomial according to (F4) and apply Lemma \ref{lem:char} to each of its terms.
+
+\subsection{The size of the Fourier coefficients}
+Let
+\begin{equation}\label{eq:f}
+\beta=\log\frac4\pi=2\gamma,\qquad f(x,\sigma)=|1+\sigma\,\e(x)|\qquad(x\in\R/\Z,\ \sigma\in\{1,-1\}).
+\end{equation}
+Then $f(x,1)=2|\cos\pi x|$ and $f(x,-1)=2|\sin\pi x|$. So for both values of $\sigma$
+\begin{equation}\label{eq:meanf}
+\int_0^1f(x,\sigma)\,dx=\frac4\pi=e^\beta .
+\end{equation}
+For $j\ge1$ put $P_j=\prod_{v=1}^kf(jy_v,s_v)$. Let $d_j$ be the product of the factors in Lemma \ref{lem:fourier} that belong to the prime $3$ and to the primes dividing $\rs$. It depends only on $j$ and $\rs$. We define
+\begin{equation}\label{eq:Aj}
+A_j=\frac{d_jP_j}{\pi j},\qquad0\le d_j\le\tau_K(\rs)\le\LL^3.
+\end{equation}
+If $p_1,\dots,p_k$ are different and $\rl=p_1\cdots p_k$, then Lemma \ref{lem:fourier} says that
+\begin{equation}\label{eq:AjS}
+A_j=|\widehat S_r(j)|=|\widehat S_r(-j)| .
+\end{equation}
+The random choice of $\fp_v$ has no influence on $P_j$, because the other choice replaces $y_v$ by $-y_v$, and $f(-x,\sigma)=f(x,\sigma)$. Finally let
+\[
+B=(\log Y)^2,\qquad\text{so that}\quad\log B=2\LL .
+\]
+
+\begin{lemma}[Upper bound]\label{lem:upper}
+Let $\eta>0$ be fixed. With high probability
+\[
+\sum_{1\le j\le B}A_j\le e^{(\beta+\eta)k}\qquad\text{and}\qquad\sum_{j>B}A_j^2=o(1).
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:unif} and \eqref{eq:meanf}, $\E f(jy_v,s_v)=e^\beta+o(1)$ uniformly for $1\le j\le B$. By independence $\E P_j\le e^{(\beta+\eta/2)k}$ for large $Y$. So by \eqref{eq:Aj} the expectation of the first sum is $\ll\LL^4e^{(\beta+\eta/2)k}$. The first claim follows from Markov's inequality. For the second claim we use $P_j\le2^k$. It gives $A_j\le\LL^32^k/j$, so the sum is at most $\LL^64^k/B$. Since $k\le(\frac12+\eps_1)\LL$ and $\eps_1$ is small, $4^k\le(\log Y)^{0.7}$.
+\end{proof}
+
+The next lemma shows that the upper bound is essentially attained.
+
+\begin{lemma}[Lower bound]\label{lem:lower}
+Let $\eta>0$ be fixed. With high probability there is an integer $j\le B$ with $A_j\ge e^{(\beta-\eta)k}$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: most $d_j$ are not too small.} We claim that there is an absolute constant $c_1>0$ such that, for large $Y$ and all $Z\ge q_0$, at least $Z/2$ of the integers $j\in(Z,2Z]$ satisfy
+\begin{equation}\label{eq:dj}
+d_j\ge\exp\bigl(-c_1\LL^{1/2}(\log\LL)^2\bigr).
+\end{equation}
+Note that the right side is $e^{-o(k)}$.
+
+By Lemma \ref{lem:fourier}, $d_j$ is the product of $|\sin(\pi j\varphi(\fp_3^{b+1})/L)|$ and of the numbers
+\[
+\Bigl|\sum_{n=0}^e\e(nx)\Bigr|\ge|\sin\pi(e+1)x|,\qquad x=\frac{j\varphi(\fp)}L+\frac{1-s(p)}4,
+\]
+where $p\ne3$ runs over the split primes with $p^e\|\rs$, $e\ge1$. (For $x\notin\Z$ the sum is $\pm\sin(\pi(e+1)x)/\sin(\pi x)$, up to a factor of absolute value $1$.) So each factor is $\gg\|j\varphi(\fp^{e+1})+c_p\|$ with some $c_p\in\T$ which does not depend on $j$. Here $c_3=0$ and $e=b$ for $p=3$. We call $j$ \emph{bad for $p$} if $\|j\varphi(\fp^{e+1})+c_p\|\le\delta_0$. If $j\ne j'$ are both bad for $p$, then $\|(j-j')\varphi(\fp^{e+1})\|\le2\delta_0$, and Lemma \ref{lem:good}(4) implies $|j-j'|>q_0$. So at most $Z/q_0+1$ integers in $(Z,2Z]$ are bad for $p$. By Lemma \ref{lem:good}(3) there are at most $(\log\LL)^2+1$ primes to consider. Since $q_0=(\log\LL)^3$, the number of integers which are bad for some $p$ is $O(Z/\log\LL)$. For all other $j$ we have $d_j\ge(c\,\delta_0)^{(\log\LL)^2+1}$ with a constant $c>0$, and \eqref{eq:dj} follows.
+
+\emph{Step 2: a change of measure.} We want to find $j$ for which $P_j$ is exceptionally large. To this end we give more weight to outcomes with large $f(jy_v,s_v)$. Let $g=e^{-\beta}f$. By \eqref{eq:meanf}, $g(\cdot,\sigma)$ is a probability density on $\R/\Z$ for $\sigma=\pm1$. Put
+\begin{equation}\label{eq:alphadef}
+\alpha=\int g\log f\,dy\,d\sigma,\qquad\text{so that}\quad\int g\log g\,dy\,d\sigma=\alpha-\beta .
+\end{equation}
+The number $\alpha-\beta$ is positive by Jensen's inequality, and we shall see in \eqref{eq:alpha} that $\alpha=2\log2-1=0.386\ldots$.
+
+Let $\eps_2>0$ be small. By (F4) there are an integer $D=D(\eps_2)$ and a function $\G(x,\sigma)>0$ such that, for $\sigma=\pm1$, $\G(\cdot,\sigma)$ is a trigonometric polynomial of degree at most $D$ with $\int_0^1\G(x,\sigma)\,dx=1$, and
+\begin{equation}\label{eq:Gapprox}
+\Bigl|\int\G\log f\,dy\,d\sigma-\alpha\Bigr|<\frac{\eps_2}2,\qquad\Bigl|\int\G\log\G\,dy\,d\sigma-(\alpha-\beta)\Bigr|<\frac{\eps_2}2 .
+\end{equation}
+Indeed, we can take a Fej\'er mean of $g$ of large order, because $\log f$ is integrable. Let
+\[
+Z=\exp\bigl((\alpha-\beta+2\eps_2)k\bigr),
+\]
+and let $\mathcal J$ be the set of those $j\in(Z,2Z]$ which satisfy \eqref{eq:dj}. So $|\mathcal J|\ge Z/2$. Since $\alpha-\beta<0.15$, we have $2Z\le B$. For $j\in\mathcal J$ let $W_j=\prod_{v=1}^k\G(jy_v,s_v)$, and let $E_j$ be the event that
+\[
+\log P_j\ge(\alpha-\eps_2)k\qquad\text{and}\qquad\log W_j\le(\alpha-\beta+\eps_2)k .
+\]
+
+\emph{Step 3: the first moment.} The constant term of $\G(\cdot,\sigma)$ is $1$. So Lemma \ref{lem:char} gives $\E\G(jy_v,s_v)=1+O(\exp(-c\LL^2))$, and $\E W_j=1+o(1)$. We claim that
+\begin{equation}\label{eq:tilt}
+\E[W_j\one_{E_j}]=1+o(1)\qquad\text{uniformly for }j\in\mathcal J .
+\end{equation}
+Let $\Prob_j$ be the probability measure with density $W_j/\E W_j$ with respect to $\Prob$. We have to show that $\Prob_j(E_j)\to1$. Under $\Prob_j$ the pairs $(jy_v,s_v)$, $1\le v\le k$, are still independent and identically distributed. By \eqref{eq:unif} the expectation of a continuous function of such a pair tends to its integral against $\G\,dy\,d\sigma$. The function $\log\G$ is continuous. So by \eqref{eq:Gapprox} and Chebyshev's inequality the second condition in $E_j$ holds with $\Prob_j$-probability $1-o(1)$.
+
+The function $\log f$ is not bounded below, so we truncate it. Let $M>0$. For the continuous function $\max(\log f,-M)\ge\log f$ we can argue as before. Hence, with $\Prob_j$-probability $1-o_M(1)$,
+\[
+\sum_{v=1}^k\max\bigl(\log f(jy_v,s_v),-M\bigr)\ge\Bigl(\alpha-\frac{3\eps_2}4\Bigr)k .
+\]
+It remains to bound the sum of the errors $\max(0,-M-\log f(jy_v,s_v))$. Estimating the indicator function of a short arc by a multiple of a Fej\'er kernel of degree at most $\LL^{10}$ and using Lemma \ref{lem:char} with $g=0$ and $g=1$ (the centre of the arc depends on $s_v$), we obtain $\Prob(f(jy_v,s_v)\le u)\ll u+\LL^{-10}$ for all $u>0$. The same bound holds for $\Prob_j$, because $\G$ is bounded. So with $\Prob_j$-probability $1-O(k\LL^{-10})$ all values $f(jy_v,s_v)$ are at least $\LL^{-10}$. When this is the case, the sum of the errors is at most a random variable whose expectation is
+\[
+\ll k\int_M^{10\log\LL}\bigl(e^{-u}+\LL^{-10}\bigr)\,du\ll k\bigl(e^{-M}+o(1)\bigr).
+\]
+By Markov's inequality the sum of the errors exceeds $\frac14\eps_2k$ with $\Prob_j$-probability at most $O(e^{-M}/\eps_2)+o(1)$. As $M$ is arbitrary, the first condition in $E_j$ holds with $\Prob_j$-probability $1-o(1)$. This proves \eqref{eq:tilt}.
+
+\emph{Step 4: the second moment.} Let $\mathcal W=\sum_{j\in\mathcal J}W_j\one_{E_j}$. Then $\E\mathcal W=(1+o(1))|\mathcal J|$ by \eqref{eq:tilt}. Let $j,j'\in\mathcal J$, and write $j=n_0n$, $j'=n_0n'$ with $\gcd(n,n')=1$.
+
+Suppose first that $\max(n,n')>D$. If $l,l'$ are integers with $lj+l'j'=0$ and $|l|,|l'|\le D$, then $n\mid l'$ and $n'\mid l$, and so $l=l'=0$. Hence the trigonometric polynomial $\G(jy,\sigma)\G(j'y,\sigma)$ in $y$ has constant term $1$ for $\sigma=\pm1$. Lemma \ref{lem:char} gives
+\[
+\E[W_j\one_{E_j}W_{j'}\one_{E_{j'}}]\le\E[W_jW_{j'}]=1+o(1).
+\]
+Suppose now that $\max(n,n')\le D$. There are at most $2ZD^2$ such pairs $(j,j')$. By the definition of $E_j$
+\[
+\E[W_j\one_{E_j}W_{j'}\one_{E_{j'}}]\le e^{(\alpha-\beta+\eps_2)k}\,\E W_{j'}=(1+o(1))Ze^{-\eps_2k}.
+\]
+Altogether $\E\mathcal W^2\le(1+o(1))|\mathcal J|^2+O(D^2Z^2e^{-\eps_2k})=(1+o(1))|\mathcal J|^2$, since $|\mathcal J|\ge Z/2$. By Chebyshev's inequality $\mathcal W>0$ with high probability. Then at least one of the events $E_j$ with $j\in\mathcal J$ occurs, and for this $j$
+\[
+A_j=\frac{d_jP_j}{\pi j}\ge\frac{e^{-o(k)}e^{(\alpha-\eps_2)k}}{2\pi Z}=e^{(\beta-3\eps_2-o(1))k}.
+\]
+The lemma follows if we choose $\eps_2<\eta/4$.
+\end{proof}
+
+\section{The large coefficients have independent frequencies}\label{sec:relations}
+
+\subsection{Statement}
+
+\begin{definition}
+A \emph{relation} between integers $J_1,\dots,J_n$ is an equation $\nu_1J_1+\dots+\nu_nJ_n=0$ with integers $\nu_1,\dots,\nu_n$ which are not all zero. Its \emph{height} is $\max_v|\nu_v|$.
+\end{definition}
+
+\begin{proposition}\label{prop:norel}
+For every integer $\ell\ge2$ there is a number $\delta=\delta(\ell)>0$ with the following property. With high probability there are no different integers $J_1,\dots,J_n\in[1,B]$, where $2\le n\le\ell$, which satisfy a relation of height at most $\ell$ and for which
+\[
+A_{J_v}\ge e^{(\beta-\delta)k}\qquad(1\le v\le n).
+\]
+\end{proposition}
+
+We explain the idea in the case of a relation $J_3=J_1+J_2$. The numbers $e^{-\beta k}P_{J_1}$ and $e^{-\beta k}P_{J_2}$ have mean about $1$. If both are used as a density to change the measure, then it is not likely that $P_{J_3}$ is large as well. In fact the typical value of $\log P_{J_3}$ under the new measure is at most $0.12k$, whereas we need at least about $\beta k=0.24k$. So triples of large coefficients with $J_3=J_1+J_2$ are exponentially rare. The next lemma contains the required inequality for an arbitrary relation.
+
+\subsection{The key inequality}
+With $f$ and $\beta$ as in \eqref{eq:f} we have the Fourier expansions
+\begin{equation}\label{eq:expansions}
+e^{-\beta}f(x,\sigma)=1-2\sum_{l\ge1}\frac{(-\sigma)^l\cos2\pi lx}{4l^2-1},\qquad\log f(x,\sigma)=-\sum_{l\ge1}\frac{(-\sigma)^l\cos2\pi lx}l .
+\end{equation}
+The first one is an elementary computation and converges absolutely. The second one is the real part of the logarithmic series for $\log(1+\sigma\e(x))$ and converges in $L^2$. By Parseval's identity, the number $\alpha$ from \eqref{eq:alphadef} is
+\begin{equation}\label{eq:alpha}
+\alpha=\sum_{l\ge1}\frac1{l(4l^2-1)}=\sum_{l\ge1}\Bigl(\frac1{2l-1}-\frac1{2l}-\frac1{2l}+\frac1{2l+1}\Bigr)=2\log2-1 .
+\end{equation}
+
+\begin{lemma}\label{lem:key}
+Let $n\ge2$, and let $\nu=(\nu_1,\dots,\nu_n)$ be a vector of nonzero integers with greatest common divisor $1$. If $n=2$, assume in addition that $|\nu_1|\ne1$ or $|\nu_2|\ne1$. Let
+\[
+T_\nu=\bigl\{(x_1,\dots,x_n)\in(\R/\Z)^n:\nu_1x_1+\dots+\nu_nx_n=0\bigr\},
+\]
+and let $dx$ be the Haar probability measure on this compact group. There is a number $u_0=u_0(n)\in(0,1)$ such that, for $0<u\le u_0$ and $\sigma=\pm1$,
+\[
+\int_{T_\nu}f(x_1,\sigma)\cdots f(x_{n-1},\sigma)\,f(x_n,\sigma)^u\,dx\le e^{(n-1)\beta+0.2u}.
+\]
+\end{lemma}
+\begin{proof}
+A character $x\mapsto\e(l_1x_1+\dots+l_nx_n)$ of $(\R/\Z)^n$ is trivial on $T_\nu$ if and only if $(l_1,\dots,l_n)=q\nu$ for some $q\in\Z$. Its integral over $T_\nu$ is $1$ in this case and $0$ otherwise. Since $\nu_n\ne0$, it follows that the coordinates $x_1,\dots,x_{n-1}$ are independent and uniformly distributed on $T_\nu$. So with $g=e^{-\beta}f$ the formula
+\[
+d\mu=g(x_1,\sigma)\cdots g(x_{n-1},\sigma)\,dx
+\]
+defines a probability measure on $T_\nu$.
+
+\emph{The mean of $\log f(x_n,\sigma)$.} We insert the expansions \eqref{eq:expansions}. The $l$-th Fourier coefficient of $g(\cdot,\sigma)$ has absolute value $1/|4l^2-1|$, and that of $\log f(\cdot,\sigma)$ has absolute value $1/(2|l|)$ for $l\ne0$ and vanishes for $l=0$. Only the characters with $(l_1,\dots,l_n)=q\nu$ and $q\ne0$ contribute. The contributions of $q$ and $-q$ have the same absolute value. Hence
+\begin{equation}\label{eq:keysum}
+\Bigl|\int\log f(x_n,\sigma)\,d\mu\Bigr|\le\sum_{q\ge1}\frac1{q|\nu_n|}\prod_{v=1}^{n-1}\frac1{4q^2\nu_v^2-1}.
+\end{equation}
+We distinguish three cases.
+\begin{itemize}
+\item If $n\ge3$, the right side is at most $\sum_{q\ge1}q^{-1}(4q^2-1)^{-2}<0.12$.
+\item If $n=2$ and $|\nu_2|\ge2$, it is at most $\frac12\sum_{q\ge1}q^{-1}(4q^2-1)^{-1}=\frac\alpha2=\log2-\frac12<0.194$.
+\item If $n=2$ and $|\nu_2|=1$, then $|\nu_1|\ge2$, and it is at most $\sum_{q\ge1}q^{-1}(16q^2-1)^{-1}<0.1$.
+\end{itemize}
+
+\emph{Conclusion.} Let $z=u\log f(x_n,\sigma)$ with $0<u\le1$. Since $f\le2$, we have $z\le\log2$ and therefore $e^z\le1+z+z^2$. The coordinate $x_n$ is uniformly distributed with respect to $dx$, and the density of $\mu$ is at most $(\pi/2)^{n-1}$. So $\int(\log f(x_n,\sigma))^2\,d\mu\le C_n$ with a constant $C_n$ depending only on $n$. It follows that
+\[
+\int f(x_n,\sigma)^u\,d\mu\le1+0.194u+C_nu^2\le e^{0.2u}
+\]
+if $u$ is small enough in terms of $n$. Multiplying by $e^{(n-1)\beta}$ we obtain the lemma.
+\end{proof}
+
+\begin{remark}
+The proof of Proposition \ref{prop:norel} uses only that $0.2<\beta=0.241\ldots$. The largest value in the three cases, $\log2-\frac12$, belongs to the relation $J_1=2J_2$.
+\end{remark}
+
+\subsection{Proof of Proposition \ref{prop:norel}}
+Let $u=\min_{2\le n\le\ell}u_0(n)$, and fix $\eta>0$ and $\delta>0$, depending only on $\ell$, such that
+\begin{equation}\label{eq:deltaeta}
+\ell\delta+\eta\le\tfrac12u(\beta-0.2).
+\end{equation}
+We call an integer $J\in[1,B]$ \emph{large} if $A_J\ge X_0:=e^{(\beta-\delta)k}$.
+
+\emph{Step 1: choice of heights.} We define constants $M_\ell\le M_{\ell-1}\le\dots\le M_1$, which depend only on $\ell$ and $\eta$. Let $M_\ell=\ell$. Suppose that $2\le n\le\ell$ and that $M_n$ is given. There are finitely many vectors $\nu$ as in Lemma \ref{lem:key} with $n$ entries and $\max|\nu_v|\le M_n$. We claim that there is a number $M_n'\ge M_n$ with the following property. Let $\nu$ be one of these vectors, and let $J_1,\dots,J_n$ be integers such that $\sum_v\nu_vJ_v=0$ and every relation of height at most $M_n'$ between $J_1,\dots,J_n$ is a multiple of this one. Then, for $\sigma=\pm1$,
+\begin{equation}\label{eq:weyl}
+\int_0^1f(J_1y,\sigma)\cdots f(J_{n-1}y,\sigma)\,f(J_ny,\sigma)^u\,dy\le e^{(n-1)\beta+0.2u+\eta/4}.
+\end{equation}
+Indeed, by (F4) we can approximate the continuous function $f(x_1,\sigma)\cdots f(x_{n-1},\sigma)f(x_n,\sigma)^u$ on $(\R/\Z)^n$ by a trigonometric polynomial. If $M_n'$ is at least the largest absolute value of a frequency $l_v$ occurring in it, then the polynomial has the same integral over $\{(J_1y,\dots,J_ny):y\in\R/\Z\}$ as over $T_\nu$. So the claim follows from Lemma \ref{lem:key}. We choose such an $M_n'$ and put $M_{n-1}=2M_n'^2$.
+
+\emph{Step 2: a minimal relation.} Suppose that the event excluded by the proposition occurs. Omitting the terms with coefficient $0$, we see that there are an integer $n\le\ell$ and different large integers $J_1,\dots,J_n$ which satisfy a relation
+\[
+\nu_1J_1+\dots+\nu_nJ_n=0,\qquad\text{all }\nu_v\ne0,\quad\max_v|\nu_v|\le M_n ,
+\]
+because $M_n\ge\ell$. We choose such a relation with the smallest possible $n$, and we divide it by the greatest common divisor of the $\nu_v$. Clearly $n\ge2$. If $n=2$, then $|\nu_1|\ne1$ or $|\nu_2|\ne1$, because $J_1$ and $J_2$ are different and positive. So $\nu$ satisfies the assumptions of Lemma \ref{lem:key}.
+
+Suppose that there is a second relation of height at most $M_n'$ between $J_1,\dots,J_n$ which is not a multiple of the first one. Eliminating one of the $J_v$ from the two relations, we get a relation with nonzero coefficients between $n'\le n-1$ of them. Its height is at most $2M_n'^2=M_{n-1}\le M_{n'}$. This contradicts the minimality of $n$. Hence there is no such second relation, and \eqref{eq:weyl} holds.
+
+\emph{Step 3: a union bound.} Let $n$ and $\nu$ be given; there are $O(1)$ possibilities. Let $J_1,\dots,J_n\in[1,B]$ be integers for which \eqref{eq:weyl} holds. By \eqref{eq:unif} and independence,
+\[
+\E\bigl[P_{J_1}\cdots P_{J_{n-1}}P_{J_n}^u\bigr]\le\exp\bigl(k\bigl[(n-1)\beta+0.2u+\eta/2\bigr]\bigr)
+\]
+for large $Y$. If $J_1,\dots,J_n$ are all large, then $(A_{J_1}/X_0)\cdots(A_{J_{n-1}}/X_0)(A_{J_n}/X_0)^u\ge1$. So by Markov's inequality and \eqref{eq:Aj}
+\[
+\Prob(J_1,\dots,J_n\text{ are all large})\le\frac{\LL^{3\ell}}{J_1\cdots J_{n-1}}\,X_0^{-(n-1)-u}\exp\bigl(k\bigl[(n-1)\beta+0.2u+\eta/2\bigr]\bigr).
+\]
+The number $J_n$ is determined by $J_1,\dots,J_{n-1}$ and $\nu$. We sum over $J_1,\dots,J_{n-1}\le B$ and insert $X_0=e^{(\beta-\delta)k}$. The probability that such a large tuple exists is at most
+\[
+\LL^{3\ell}(1+\log B)^\ell\exp\bigl(k\bigl[-u(\beta-0.2)+(n-1+u)\delta+\eta/2\bigr]\bigr).
+\]
+By \eqref{eq:deltaeta} the expression in square brackets is at most $-\frac12u(\beta-0.2)<0$. Since the powers of $\LL$ are $e^{o(k)}$, the probability tends to $0$. This proves Proposition \ref{prop:norel}.\qed
+
+\section{Proof of Proposition \ref{prop:main}}\label{sec:end}
+
+\subsection{Set-up and upper bound}
+We keep $\rs$ and $k$ fixed as in Section \ref{subsec:condition}, but now $p_1,\dots,p_k$ are again different and $\rl=p_1\cdots p_k$. The statements proved with high probability in Sections \ref{sec:typical} and \ref{sec:relations} remain true, and \eqref{eq:AjS} holds. By Lemma \ref{lem:phi}(1) the numbers $\psi(\fb)$ with $\N\fb=r$ agree up to signs. So there is a constant $\rho_r\in\C^1$ such that $\mathcal S=\rho_rS_r$ is real. With high probability some $s_v$ is equal to $-1$, and then $\widehat S_r(0)=0$ by Lemma \ref{lem:fourier}. Let
+\[
+G(t)=\sum_{1\le j\le B}2A_j\cos\Bigl(\frac{2\pi jt}L+\vartheta_j\Bigr)
+\]
+be the part of the Fourier series of $\mathcal S$ with frequencies $1\le|j|\le B$, where $\vartheta_j\in\R$ are suitable phases. Let $\varsigma>0$ be defined by
+\[
+\varsigma^2=\frac1L\int_\T G(t)^2\,dt=2\sum_{1\le j\le B}A_j^2 .
+\]
+Let $\eta>0$ be fixed. By Parseval's identity and Lemmas \ref{lem:upper} and \ref{lem:lower}, we have with high probability
+\begin{equation}\label{eq:varsigma}
+\frac1L\int_\T(\mathcal S-G)^2\,dt=o(1),\qquad e^{(\beta-\eta)k}\le\varsigma\le2\sum_{1\le j\le B}A_j\le2e^{(\beta+\eta)k}.
+\end{equation}
+
+The upper bound in Proposition \ref{prop:main} follows at once. By \eqref{eq:varsigma} and Chebyshev's inequality with respect to $t$, we have $|S_r(t)|\le k\,e^{(\beta+\eta)k}$ with high probability. Since $k\le(\frac12+\eps_1)\LL$ and $\beta=2\gamma$, the right side is less than $(\log Y)^{\gamma+\eps}$ if $\eta$ and $\eps_1$ are small enough and $Y$ is large.
+
+\subsection{Comparison with independent waves}
+Let $\Theta_1,\Theta_2,\dots$ be independent random variables which are uniformly distributed on $[0,2\pi]$, and let
+\[
+G^*=\frac1\varsigma\sum_{1\le j\le B}2A_j\cos\Theta_j .
+\]
+Here the numbers $A_j$ are considered as given, and $\E_\Theta$ denotes the expectation with respect to the $\Theta_j$.
+
+\begin{lemma}\label{lem:moments}
+Let $n\ge1$ be a fixed integer. With high probability with respect to $r$,
+\[
+\frac1L\int_\T\Bigl(\frac{G(t)}\varsigma\Bigr)^n\,dt=\E_\Theta\bigl[(G^*)^n\bigr]+o(1).
+\]
+\end{lemma}
+\begin{proof}
+For $n=1$ both sides are $0$. Let $n\ge2$. Write $2\cos u=e^{iu}+e^{-iu}$ and expand both sides. The left side becomes a sum over all $n$-tuples $(j_1,\dots,j_n)$ of integers with $1\le|j_v|\le B$ and $j_1+\dots+j_n=0$. On the right side only those $n$-tuples contribute in which every $J\ge1$ occurs as often as $-J$. We call these tuples \emph{balanced}. A balanced tuple has sum $0$, and it contributes the same to both sides. So the difference of the two sides is at most
+\[
+\varsigma^{-n}\sum_{(j_1,\dots,j_n)}A_{|j_1|}\cdots A_{|j_n|},
+\]
+where the sum is over the tuples with sum $0$ which are not balanced.
+
+Consider such a tuple. Let $J_1,\dots,J_q$ be the different integers $J\ge1$ such that $J$ and $-J$ do not occur equally often in it. They satisfy a relation of height at most $n$ with nonzero coefficients $\nu_1,\dots,\nu_q$, and $q\ge2$. Let $\delta=\delta(n)$ be as in Proposition \ref{prop:norel} with $\ell=n$. With high probability this proposition shows that, for every such tuple, one of the numbers $A_{J_1},\dots,A_{J_q}$ is less than $e^{(\beta-\delta)k}$. So there is a position $v$ with $A_{|j_v|}<e^{(\beta-\delta)k}$. Since $j_1+\dots+j_n=0$, the entry $j_v$ is determined by the other $n-1$ entries. We sum freely over these and obtain, with $\Sigma=\sum_{1\le j\le B}A_j$, that the sum over all tuples is at most $n\,e^{(\beta-\delta)k}(2\Sigma)^{n-1}$. By \eqref{eq:varsigma} the difference of the two sides of the lemma is
+\[
+\ll_n\exp\bigl(k\bigl[(\beta-\delta)+(n-1)(\beta+\eta)-n(\beta-\eta)\bigr]\bigr)\le\exp\bigl(k[-\delta+2n\eta]\bigr).
+\]
+Since $\delta$ depends only on $n$, we can choose $\eta<\delta/(4n)$ in \eqref{eq:varsigma}, and the claim follows.
+\end{proof}
+
+\subsection{Sums of independent waves are rarely small}
+Let $\mathcal C$ be the set of distributions of all random variables
+\begin{equation}\label{eq:class}
+b_0\mathcal N+\sum_{v\ge1}\sqrt2\,b_v\cos\Theta_v,\qquad b_0,b_1,b_2,\ldots\ge0,\quad\sum_{v\ge0}b_v^2=1,
+\end{equation}
+where $\mathcal N$ is a standard normal variable and $\mathcal N,\Theta_1,\Theta_2,\dots$ are independent. The distribution of $G^*$ belongs to $\mathcal C$, with $b_j=\sqrt2A_j/\varsigma$ for $1\le j\le B$ and $b_j=0$ otherwise.
+
+\begin{lemma}\label{lem:class}
+\begin{enumerate}
+\item The set $\mathcal C$ is compact with respect to convergence in distribution, and all moments are continuous functions on $\mathcal C$.
+\item For every $\eps_3>0$ there are $\kappa>0$, $n_0\ge1$ and $\tau>0$ with the following property. Let $X$ be a bounded real random variable, and suppose that there is a random variable $X^*$ with distribution in $\mathcal C$ such that $|\E X^n-\E(X^*)^n|\le\tau$ for $1\le n\le n_0$. Then $\Prob(|X|\le\kappa)\le\eps_3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) We have $\E\exp(x\sqrt2\,b\cos\Theta_1)=\sum_{n\ge0}(xb)^{2n}/(2^nn!^2)\le\exp(x^2b^2/2)$ for real $x$ and $b$. So every variable \eqref{eq:class} satisfies $\E e^{xX}\le e^{x^2/2}$. Hence its moments are bounded by constants depending only on their order, and the moments are continuous with respect to convergence in distribution. For the compactness, consider a sequence of elements of $\mathcal C$. In each of them we order the $b_v$ with $v\ge1$ decreasingly. After passing to a subsequence, each $b_v$ converges to a limit $b_v'$, and $\sum_{v\ge1}b_v'^2\le1$. The terms with indices $v>v_0$ satisfy $b_v\le v_0^{-1/2}$. So, if $v_0$ tends to infinity sufficiently slowly along the subsequence, the sum of these terms is asymptotically normal by Lindeberg's theorem \cite[Theorem 27.2]{Billingsley}, or its variance tends to $0$. Together with $b_0\mathcal N$ it converges to $b_0'\mathcal N$ with $b_0'^2=1-\sum_{v\ge1}b_v'^2$. So the limit is again in $\mathcal C$.
+
+(2) Suppose that the claim is false for some $\eps_3$. Then for every $n_0\geq1$ there are $X_{n_0}$ and $X_{n_0}^*$ as in (2) with $\tau=\kappa=1/n_0$ and $\Prob(|X_{n_0}|\le1/n_0)>\eps_3$. By (1) a subsequence of the $X_{n_0}^*$ converges in distribution to a variable $X'$ with distribution in $\mathcal C$, and the moments converge as well. So the moments of $X_{n_0}$ converge along this subsequence to those of $X'$. By (F6), $X_{n_0}$ converges to $X'$ in distribution. Therefore $\Prob(|X'|\le\kappa')\ge\eps_3$ for every $\kappa'>0$, and so $\Prob(X'=0)\ge\eps_3$. But at least one $b_v$ in \eqref{eq:class} is not zero. So $X'$ has an independent summand with a continuous distribution, and $\Prob(X'=0)=0$. This is a contradiction.
+\end{proof}
+
+\subsection{The lower bound}
+Let $\eps_3>0$ be given, and choose $\kappa$, $n_0$ and $\tau$ as in Lemma \ref{lem:class}(2). By Lemma \ref{lem:moments}, applied for $1\le n\le n_0$, the following holds with high probability with respect to $r$: the random variable $X=G(t)/\varsigma$, where $t$ is uniformly distributed on $\T$, satisfies the assumptions of Lemma \ref{lem:class}(2) with $X^*=G^*$. Then $|G(t)|\le\kappa\varsigma$ holds only for a proportion at most $\eps_3$ of all $t\in\T$. By \eqref{eq:varsigma} and Chebyshev's inequality, $|\mathcal S(t)-G(t)|\le1\le\frac12\kappa\varsigma$ for all $t$ outside a set of proportion $o(1)$. Hence
+\[
+\Prob\bigl(|S_r(t)|\ge\tfrac12\kappa\varsigma\bigr)\ge1-\eps_3-o(1).
+\]
+By \eqref{eq:varsigma} and $k\ge(\frac12-\eps_1)\LL$ we have, with high probability,
+\[
+\tfrac12\kappa\varsigma\ge\tfrac12\kappa\,e^{(\beta-\eta)k}>(\log Y)^{\gamma-\eps},
+\]
+if $\eta$ and $\eps_1$ are small enough and $Y$ is large. As $\eps_3$ is arbitrary, the lower bound in Proposition \ref{prop:main} follows. This completes the proof of Proposition \ref{prop:main} and of Theorem \ref{thm:main}.\qed
+
+\section{Concluding remarks}
+
+\begin{remark}
+The convergence in Corollary \ref{cor:count} is very slow, because it is governed by the number of split prime factors of $m$, which is usually close to $\frac12\log\log N$. A computation shows that $12\,889\,617$ integers $N<3\cdot10^7$ are admissible for $i=0$, and that $a_0(N)\neq0$ for $7\,694\,722$ of them, which is about $60\%$. These integers $m$ have only a few prime factors. In a model with $k$ independent random angles and signs in place of the primes dividing $r$, a simulation gives the value $0$ with probability about $0.15$ for $k=8$ and $0.02$ for $k=16$.
+\end{remark}
+
+\begin{remark}
+The method is not restricted to $f_0$ and $f_1$. It needs a Hecke-type double sum over a binary quadratic form which does not represent $0$, and an analogue of Lemma \ref{lem:fourier} in which the factor coming from the cone does not vanish. Andrews \cite{Andrews} found double sums for most of the other fifth order functions and for the seventh order functions. It would be interesting to work out these cases.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Andrews} G. E. Andrews, \emph{The fifth and seventh order mock theta functions}, Trans. Amer. Math. Soc. \textbf{293} (1986), no.~1, 113--134.
+
+\bibitem{AB} G. E. Andrews and B. C. Berndt, \emph{Ramanujan's lost notebook. Part V}, Springer, Cham, 2018.
+
+\bibitem{ADH} G. E. Andrews, F. J. Dyson and D. Hickerson, \emph{Partitions and indefinite quadratic forms}, Invent. Math. \textbf{91} (1988), no.~3, 391--407.
+
+\bibitem{Billingsley} P. Billingsley, \emph{Probability and measure}, 3rd ed., Wiley, New York, 1995.
+
+\bibitem{Cohen} H. Cohen, \emph{$q$-identities for Maass waveforms}, Invent. Math. \textbf{91} (1988), no.~3, 409--422.
+
+\bibitem{Dias} D. Dias, \emph{The angular distribution of integral ideal numbers with a fixed norm in quadratic extensions}, preprint, 2014, arXiv:1404.6271.
+
+\bibitem{EH} P. Erd\H os and R. R. Hall, \emph{On the angular distribution of Gaussian integers with fixed norm}, Discrete Math. \textbf{200} (1999), no.~1--3, 87--94.
+
+\bibitem{HR} H. Halberstam and H.-E. Richert, \emph{On a result of R. R. Hall}, J. Number Theory \textbf{11} (1979), no.~1, 76--89.
+
+\bibitem{Hecke} E. Hecke, \emph{Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen. Zweite Mitteilung}, Math. Z. \textbf{6} (1920), 11--51.
+
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic number theory}, Amer. Math. Soc. Colloq. Publ., vol.~53, American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{KK} I. K\'atai and I. K\"ornyei, \emph{On the distribution of lattice points on circles}, Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. \textbf{19} (1976), 87--91 (1977).
+
+\bibitem{Katznelson} Y. Katznelson, \emph{An introduction to harmonic analysis}, 3rd ed., Cambridge University Press, Cambridge, 2004.
+
+\bibitem{KN} L. Kuipers and H. Niederreiter, \emph{Uniform distribution of sequences}, Wiley-Interscience, New York, 1974.
+
+\bibitem{KL} P. Kurlberg and S. Lester, \emph{Poisson spacing statistics for lattice points on circles}, Invent. Math. \textbf{240} (2025), no.~2, 537--585.
+
+\bibitem{Lang} S. Lang, \emph{Algebra}, 3rd ed., Grad. Texts in Math., vol.~211, Springer, New York, 2002.
+
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative number theory. I. Classical theory}, Cambridge Stud. Adv. Math., vol.~97, Cambridge University Press, Cambridge, 2007.
+
+\bibitem{Neukirch} J. Neukirch, \emph{Algebraic number theory}, Grundlehren Math. Wiss., vol.~322, Springer, Berlin, 1999.
+
+\bibitem{Rademacher} H. Rademacher, \emph{Primzahlen reell-quadratischer Zahlk\"orper in Winkelr\"aumen}, Math. Ann. \textbf{111} (1935), 209--228.
+
+\bibitem{Tenenbaum} G. Tenenbaum, \emph{Introduction to analytic and probabilistic number theory}, 3rd ed., Grad. Stud. Math., vol.~163, American Mathematical Society, Providence, RI, 2015.
+
+\bibitem{Zwegers} S. P. Zwegers, \emph{Mock theta functions}, Ph.D. thesis, Universiteit Utrecht, 2002, arXiv:0807.4834.
+
+\end{thebibliography}
+
+\end{document}
